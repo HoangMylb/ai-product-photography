@@ -3,7 +3,6 @@ import FaqSection from "@/components/FaqSection";
 import HeroSection from "@/components/HeroSection";
 import PricingSection from "@/components/PricingSection";
 import ProcessSection from "@/components/ProcessSection";
-import ReviewsSection from "@/components/ReviewsSection";
 import ScenesSection from "@/components/ScenesSection";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
@@ -20,7 +19,6 @@ export default function HomePage() {
         <WorkSection />
         <ProcessSection />
         <ScenesSection />
-        <ReviewsSection />
         <PricingSection />
         <AboutSection />
         <FaqSection />

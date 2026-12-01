@@ -74,6 +74,9 @@ export default function PricingSection() {
               <h3>Basic</h3>
             </div>
             <p className="gig-note">A first set for one product</p>
+            <p className="price">
+              <span className="t-stat">$15</span>
+            </p>
             <a
               className="btn btn--secondary"
               href={selectedGig.url}
@@ -95,6 +98,9 @@ export default function PricingSection() {
               <span className="badge">Most popular</span>
             </div>
             <p className="gig-note">A full listing and social set</p>
+            <p className="price">
+              <span className="t-stat">$45</span>
+            </p>
             <a
               className="btn btn--primary"
               href={selectedGig.url}
@@ -115,6 +121,9 @@ export default function PricingSection() {
               <h3>Premium</h3>
             </div>
             <p className="gig-note">A full campaign set</p>
+            <p className="price">
+              <span className="t-stat">$95</span>
+            </p>
             <a
               className="btn btn--secondary"
               href={selectedGig.url}
