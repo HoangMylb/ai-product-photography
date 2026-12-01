@@ -476,6 +476,18 @@ a.link:hover {
   align-items: start;
 }
 
+#story .split-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+}
+
+#story .split-grid > div:first-child {
+  flex: 1 1 0;
+  max-width: 540px;
+}
+
 .rows {
   display: flex;
   flex-direction: column;
@@ -506,13 +518,15 @@ a.link:hover {
 }
 
 .develop {
+  flex: 0 0 auto;
+  width: min(100%, 360px);
+  margin: 0;
+  margin-left: auto;
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid var(--line);
   background: var(--surface);
   aspect-ratio: 9 / 16;
-  max-height: 640px;
-  margin: 0 auto;
   box-shadow: 0 20px 50px rgba(28, 23, 18, 0.06);
 }
 
@@ -653,20 +667,45 @@ a.link:hover {
   background: var(--emphasis);
 }
 
-/* Process (#process) */
-.process-steps {
+/* Process (#process) - Editorial chapter split with large visual stage */
+.process-split {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
 }
 
-.process-step {
+.process-list {
   display: flex;
   flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.process-chapter {
+  border-bottom: 1px solid var(--line);
+}
+
+.process-chapter__btn {
+  width: 100%;
+  padding: 22px 20px;
+  border: 0;
+  border-left: 2px solid transparent;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 200ms var(--ease), background-color 200ms var(--ease);
+}
+
+.process-chapter__btn:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.process-chapter.is-active .process-chapter__btn {
+  border-left-color: var(--accent);
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  padding: 22px;
 }
 
 .process-step__num {
@@ -675,43 +714,64 @@ a.link:hover {
   font-size: 0.74rem;
   letter-spacing: 0.16em;
   color: var(--accent);
-  margin-bottom: 10px;
 }
 
-.process-step p {
-  margin-top: 8px;
-  font-size: 0.94rem;
+.process-chapter__btn h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.35rem, 1.9vw, 1.65rem);
+  color: var(--ink);
+}
+
+.process-chapter__btn p {
+  font-family: var(--font-text);
+  font-weight: 400;
+  font-size: 0.96rem;
+  line-height: 1.6;
   color: var(--muted);
-  flex-grow: 1;
 }
 
-.process-step__visual {
-  margin-top: 18px;
-  border-radius: var(--radius-sm);
-  overflow: hidden;
+.process-chapter__mobile-visual {
+  display: none;
+}
+
+.process-stage {
+  background: var(--surface);
   border: 1px solid var(--line);
-  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: 0 22px 54px rgba(28, 23, 18, 0.06);
 }
 
-.process-step__visual img {
+.process-stage__single {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--surface-soft);
+}
+
+.process-stage__single img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 500ms var(--ease);
 }
 
-.process-step:hover .process-step__visual img {
-  transform: scale(1.025);
+.process-stage__single--poster img {
+  object-fit: contain;
 }
 
-.process-step__moods {
-  margin-top: 18px;
+.process-stage:hover .process-stage__single img {
+  transform: scale(1.02);
+}
+
+.process-stage__moods {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: 14px;
 }
 
-.process-step__moods img {
+.process-stage__moods img {
   width: 100%;
   aspect-ratio: 9 / 16;
   object-fit: cover;
@@ -720,16 +780,8 @@ a.link:hover {
   transition: transform 500ms var(--ease);
 }
 
-.process-step:hover .process-step__moods img {
-  transform: scale(1.025);
-}
-
-.process-step__visual--poster {
-  background: var(--surface-soft);
-}
-
-.process-step__visual--poster img {
-  object-fit: contain;
+.process-stage__moods img:hover {
+  transform: scale(1.02);
 }
 
 /* Scenes (#scenes) - Interior sketch to render before/after */
@@ -1294,14 +1346,36 @@ a.link:hover {
 @media (max-width: 1023px) {
   .hero__grid,
   .split-grid,
+  .process-split,
   .cards-3,
-  .process-steps,
   .scenes-grid {
     grid-template-columns: 1fr;
   }
 
+  #story .split-grid {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #story .split-grid > div:first-child {
+    max-width: none;
+  }
+
+  .develop {
+    width: min(100%, 420px);
+    margin: 0 auto;
+  }
+
+  .process-stage {
+    display: none;
+  }
+
+  .process-chapter__mobile-visual {
+    display: block;
+    padding: 0 20px 22px;
+  }
+
   .cards-3,
-  .process-steps,
   .scenes-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1358,7 +1432,6 @@ a.link:hover {
   }
 
   .cards-3,
-  .process-steps,
   .interior-grid,
   .reviews-grid,
   .footer-grid {
