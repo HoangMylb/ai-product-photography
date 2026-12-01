@@ -9,7 +9,7 @@ const STEPS = [
     description:
       "A phone photo or a supplier packshot, front view. The product stays on your shelf.",
     type: "single" as const,
-    src: "/img/step-1-phone-snapshot.webp",
+    src: "/img/step-1-phone-snapshot-full.jpg",
     alt: "A phone snapshot of a burgundy handbag held in a shop, the kind of photo a client sends",
   },
   {
